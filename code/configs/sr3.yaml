@@ -1,0 +1,15 @@
+# Conditional diffusion baseline (SR3-style), DDIM sampling with 50 steps at test time
+inherit: base.yaml
+model:
+  name: sr3
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4, base: 32, mults: [1, 2, 4, 4], T: 1000, n_steps: 50}
+train:
+  regime: diffusion
+  epochs: 100
+  batch_size: 16
+  hr_crop: 128          # random aligned 32->128 crops for training; full 512x512 at inference
+  lr: 1.0e-4
+  patience: null
+  val_every: 5
+  val_subset: 64        # sampling is expensive: checkpoint selection on 64 validation images
+  val_steps: 20

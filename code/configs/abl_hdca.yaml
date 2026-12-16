@@ -1,0 +1,4 @@
+inherit: base.yaml
+model:
+  name: cmrb_hdca
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4, c: 64, block: res, n_res_blocks: 16, hdca: true}

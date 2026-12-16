@@ -1,0 +1,8 @@
+# RLFN = RLFB + ESA (Kong et al. 2022), canonical 52 features / 6 blocks, L1 loss as in the original paper
+inherit: base.yaml
+model:
+  name: rlfn
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4, c: 52, n_blocks: 6}
+train:
+  regime: pixel
+  pixel_loss: l1

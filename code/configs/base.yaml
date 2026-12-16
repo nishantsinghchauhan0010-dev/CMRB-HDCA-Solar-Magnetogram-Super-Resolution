@@ -1,0 +1,24 @@
+# Shared protocol for EVERY model (identical data, split, preprocessing, metrics).
+seed: 42
+deterministic: false
+data:
+  root: data/pairs                 # produced by scripts/02_build_pairs.py
+  split_file: data/splits/random.json   # overridden for the temporal experiment
+preproc:                           # Sec. 3.5; global constants, no per-image statistics
+  b_sat: 3000.0
+  b0: 10.0
+model:
+  name: cmrb_hdca
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4}
+train:
+  regime: gan
+  epochs: 20
+  batch_size: 8
+  lr: 1.0e-4
+  betas: [0.9, 0.999]
+  loss_weights: [1.0, 0.5, 0.2, 0.01, 1.0e-6, 1.0e-3]   # lambda_1..lambda_6, Eq. (6)-(7)
+  perceptual: true
+  patience: 5                      # early stopping on validation PSNR
+  val_every: 1
+  val_batch_size: 4
+  workers: 4

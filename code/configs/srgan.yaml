@@ -1,0 +1,5 @@
+# SRResNet generator (Ledig et al. 2017), canonical depth; same discriminator and composite loss as ours
+inherit: base.yaml
+model:
+  name: srgan
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4, c: 64, n_blocks: 16}

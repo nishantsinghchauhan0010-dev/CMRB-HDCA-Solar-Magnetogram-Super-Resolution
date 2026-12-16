@@ -1,0 +1,8 @@
+# SRCNN (Dong et al. 2016), 9-5-5, MSE loss as in the original paper
+inherit: base.yaml
+model:
+  name: srcnn
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4}
+train:
+  regime: pixel
+  pixel_loss: mse

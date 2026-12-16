@@ -1,0 +1,6 @@
+inherit: base.yaml
+model:
+  name: bicubic
+  kwargs: {scale: 4}
+train:
+  regime: none

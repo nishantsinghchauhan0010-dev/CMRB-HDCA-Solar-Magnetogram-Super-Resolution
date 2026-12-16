@@ -1,0 +1,5 @@
+# RRDBNet generator (Wang et al. 2018), reduced to 2 RRDBs (~1.6 M parameters); same D and loss as ours
+inherit: base.yaml
+model:
+  name: esrgan
+  kwargs: {in_ch: 10, out_ch: 1, scale: 4, c: 64, g: 32, n_blocks: 2}
