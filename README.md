@@ -1,4 +1,4 @@
-# CMRB-HDCA: code, dataset and trained weights (ASCOM-D-26-00429)
+# CMRB-HDCA: code, dataset and trained weights 
 
 Contents, following the referee's request for the trained model weights, the co-registered
 dataset construction, and the training code:
