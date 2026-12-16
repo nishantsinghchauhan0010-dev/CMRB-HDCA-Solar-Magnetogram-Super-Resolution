@@ -224,3 +224,4 @@ __marimo__/
 Dataset/
 Dataset.zip
 model_weights/
+.DS_Store
